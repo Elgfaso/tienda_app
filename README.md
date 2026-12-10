@@ -9,3 +9,6 @@ Para tener el mejor flujo de compilacion los pasos serian los siguientes:
 -Compilar la nueva version y subirla al drive
 
 -Subir la nueva version en el repositorio github
+
+
+Comando para compilar version android flutter build apk --release
