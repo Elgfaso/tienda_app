@@ -377,15 +377,21 @@ class _AddProductScreenState extends State<AddProductScreen> {
                     if (_formKey.currentState!.validate()) {
                       final name = _nameController.text.toLowerCase().trim();
                       final barcode = _barcodeController.text.trim();
-                      bool nameHasExist = _originList.any(
-                        (item) => item.name.toLowerCase().trim() == name,
-                      );
+                      bool nameHasExist = _originList.any((item) {
+                        final currentName =
+                            _isEdit && (widget.item?.id == item.id);
+                        if (currentName) return false;
+                        return item.name.toLowerCase().trim() == name;
+                      });
                       bool barcodeHasExist = false;
 
                       if (barcode != '') {
-                        barcodeHasExist = _originList.any(
-                          (item) => item.barcode == barcode,
-                        );
+                        barcodeHasExist = _originList.any((item) {
+                          final currentCode =
+                              _isEdit && (widget.item?.barcode == item.barcode);
+                          if (currentCode) return false;
+                          return item.barcode == barcode;
+                        });
                       }
 
                       if (nameHasExist) {
